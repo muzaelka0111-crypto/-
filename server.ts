@@ -15,6 +15,7 @@ import {
   timingSafeCompareString,
   verifyPassword,
 } from './server/auth.ts';
+import { buildAutoReply } from './server/autoReply.ts';
 import { registerPaymentRoutes } from './server/payments.ts';
 
 dotenv.config();
@@ -300,19 +301,18 @@ app.post('/api/feedback', (req: Request, res: Response) => {
 // Smart Bilingual (RU / KY) Clinic Chatbot powered by Gemini API
 app.post('/api/chat', async (req: Request, res: Response) => {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    res.status(503).json({
-      error: 'ИИ-консультант временно недоступен: ключ GEMINI_API_KEY не настроен на сервере.',
-    });
-    return;
-  }
-
   const message = sanitizeString(req.body?.message, 1200);
   const lang = req.body?.language === 'ky' ? 'ky' : req.body?.language === 'en' ? 'en' : 'ru';
   const history = Array.isArray(req.body?.history) ? req.body.history.slice(-8) : [];
 
   if (!message) {
     res.status(400).json({ error: 'Message cannot be empty.' });
+    return;
+  }
+
+  // Without a Gemini key the chat still works with keyword answers from the database.
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+    res.json({ reply: buildAutoReply(message, lang, getBishkekDateStr()) });
     return;
   }
 
