@@ -16,6 +16,7 @@ import { ReviewsPage } from './pages/ReviewsPage.tsx';
 import { BookingPage } from './pages/BookingPage.tsx';
 import { ContactsPage } from './pages/ContactsPage.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
+import { PayPage } from './pages/PayPage.tsx';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('ru');
@@ -167,6 +168,16 @@ export default function App() {
           doctors={doctors}
           initialServiceSlug={initialServiceSlug}
           initialDoctorId={initialDoctorId}
+        />
+      );
+    }
+    if (pathname === '/pay') {
+      return (
+        <PayPage
+          lang={lang}
+          bookingCode={searchParams.get('booking') || undefined}
+          sessionId={searchParams.get('session_id') || undefined}
+          canceled={searchParams.has('canceled')}
         />
       );
     }

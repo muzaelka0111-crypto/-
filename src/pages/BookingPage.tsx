@@ -254,6 +254,17 @@ export function BookingPage({
               </div>
             </div>
 
+            <a
+              href={`/pay?booking=${encodeURIComponent(ticket.bookingCode)}`}
+              className="block text-center px-5 py-3 rounded-md bg-[#8F713D] text-white text-sm font-medium hover:bg-[#7A6033] transition-colors"
+            >
+              {lang === 'ky'
+                ? 'Алдын ала төлөө (сыноо)'
+                : lang === 'en'
+                  ? 'Pay deposit (test)'
+                  : 'Оплатить предоплату (тест)'}
+            </a>
+
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
                 href={waConfirmUrl}

@@ -15,6 +15,7 @@ import {
   timingSafeCompareString,
   verifyPassword,
 } from './server/auth.ts';
+import { registerPaymentRoutes } from './server/payments.ts';
 
 dotenv.config();
 
@@ -483,6 +484,8 @@ ${clinicContext}
     });
   }
 });
+
+registerPaymentRoutes(app);
 
 // ================= ADMIN ROUTES =================
 
