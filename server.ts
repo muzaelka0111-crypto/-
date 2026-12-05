@@ -491,6 +491,11 @@ app.get('/api/admin/status', (_req: Request, res: Response) => {
 });
 
 app.post('/api/admin/bootstrap', (req: Request, res: Response) => {
+  // A public deployment must not let the first visitor claim the admin panel.
+  if (process.env.VERCEL) {
+    res.status(403).json({ error: 'Set the ADMIN_PASSCODE environment variable to enable the admin panel.' });
+    return;
+  }
   const status = getAuthConfigurationStatus();
   if (!status.needsFirstRunSetup) {
     res.status(403).json({ error: 'Admin password is already configured.' });
@@ -1036,4 +1041,9 @@ async function startServer() {
   });
 }
 
-startServer();
+// On Vercel the app runs as a serverless function, so it must not listen itself.
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;

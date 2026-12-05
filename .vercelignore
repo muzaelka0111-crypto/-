@@ -1,0 +1,9 @@
+.env
+.env.*
+data
+uploads
+.gmp_cache
+.claude
+node_modules
+dist
+build-server

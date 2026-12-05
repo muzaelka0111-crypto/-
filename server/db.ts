@@ -1,13 +1,17 @@
 import Database from 'better-sqlite3';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
-const dataDir = path.resolve(process.cwd(), 'data');
+// On Vercel only the temp directory is writable, and it is wiped between instances.
+const storageRoot = process.env.VERCEL ? os.tmpdir() : process.cwd();
+
+const dataDir = path.resolve(storageRoot, 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-export const uploadsDir = path.resolve(process.cwd(), 'uploads');
+export const uploadsDir = path.resolve(storageRoot, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
