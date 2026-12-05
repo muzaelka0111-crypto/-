@@ -1,0 +1,6 @@
+{
+  "name": "AURA DENTAL — Премиальная стоматология в Бишкеке",
+  "description": "Многоязычный сайт стоматологической клиники премиум-класса в Бишкеке с онлайн-записью, базой свободных окошек, ИИ-консультантом, портфолио работ и админ-панелью.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
